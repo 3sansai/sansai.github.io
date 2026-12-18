@@ -30,19 +30,7 @@
   }
 
   function updateBadge() {
-    const badge = document.getElementById('ci-badge');
-    if (!badge) return;
-    const wd = getW();
-    const sr = getSmokeRecords();
-    const wDays = wd.length;
-    const sDays = sr.length;
-    const wStreak = streak(wd.map(r => r.date));
-    const sStreak = zeroStreak(sr);
-    badge.innerHTML =
-      '<span class="badge-icon">&#128293;</span>' +
-      '<span class="badge-days">' + Math.max(wDays, sDays) + '</span>' +
-      '<span class="badge-label">打卡天</span>';
-    badge.title = '减肥' + wDays + '天 | 戒烟连续0支' + sStreak + '天';
+    // Badge now links to fat-loss dashboard, no dynamic content needed
   }
 
   function openModal(tab) {
