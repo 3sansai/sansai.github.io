@@ -5,7 +5,9 @@
   "scripts": {
     "build": "hexo generate",
     "clean": "hexo clean",
-    "deploy": "hexo deploy",
+    "deploy": "hexo deploy --generate",
+    "sync:fat-loss": "python3 -B tools/sync-fat-loss.py",
+    "check:fat-loss": "npm run sync:fat-loss -- --check",
     "server": "hexo server"
   },
   "hexo": {
