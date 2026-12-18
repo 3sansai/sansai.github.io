@@ -1,0 +1,50 @@
+name: Hexo Pages
+on:
+  push:
+    branches: [hexo]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hexo-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/hexo'
+    runs-on: ubuntu-latest
+    env:
+      TZ: Asia/Shanghai
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --replace-registry-host=always --registry=https://registry.npmjs.org --no-audit --no-fund
+      - run: npm run build
+      - run: npm run check:fat-loss
+      - run: |
+          test -s public/index.html
+          test -s public/2026/06/25/fat-loss-log/index.html
+          cmp source/downloads/fat-loss-dashboard.html public/downloads/fat-loss-dashboard.html
+          echo "$GITHUB_SHA" > public/deployed-revision.txt
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -98,7 +98,5 @@ theme: zhaoo
 
 # Deployment
 ## Docs: https://hexo.io/docs/one-command-deployment.html
-deploy:
-  type: git
-  repo: git@github.com:3sansai/sansai.github.io.git
-  branch: master
+# GitHub Actions publishes the hexo branch.
+deploy: {}
