@@ -14,3 +14,6 @@ themes/redefine/
 themes/tranquility/
 themes/valaxy/
 themes/yilia/
+
+# Editor / IDE
+.mimocode/

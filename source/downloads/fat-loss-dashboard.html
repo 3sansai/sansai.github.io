@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>减脂档案 · 个人健康手记</title>
+<style>
+:root{
+  --bg:#f5f7f3; --paper:#fff; --soft:#f3f6f3; --line:#e1e7e2; --ink:#1c302a; --muted:#62736c;
+  --green:#10634d; --chart:#16856b; --chip:#e4f4ec; --amber:#985313; --gold:#fff1da; --nav:#ffffffef;
+  --shadow:0 3px 10px #1b412804; --radius:20px;
+  --orange:#c5652d; --blue:#407cbb; --purple:#8566bd;
+}
+@media(prefers-color-scheme:dark){
+  :root{--bg:#0f1a17;--paper:#182723;--ink:#edf8f3;--muted:#a9beb5;--soft:#20352e;--line:#2e433b;--green:#8de0bd;--chart:#66d7b4;--chip:#214639;--amber:#ffcf88;--gold:#493920;--nav:#12211df7;--orange:#ffa275;--blue:#79b6fc;--purple:#c4a1ff}
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:92px}
+body{margin:0;font:14px/1.6 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,select,input,textarea{font:inherit;color:inherit}
+button,a,select,summary{cursor:pointer;touch-action:manipulation}
+button,a{transition:color .18s,background-color .18s,box-shadow .18s,border-color .18s}
+a{color:var(--green);text-decoration:none}
+button{background:none;border:0;padding:0}
+button:disabled{opacity:.42;cursor:default}
+h1,h2,h3,p{margin:0}
+h1{font-size:29px;line-height:1.3;letter-spacing:-.7px}
+h2{font-size:18px;line-height:1.45;letter-spacing:-.2px}
+h3{font-size:15px}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #d78331;outline-offset:3px}
+.icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+.wrap{width:min(1168px,92%);margin:auto}
+.flex,.between,.btn,.link,.pill,.navlinks,.actions{display:flex;align-items:center;gap:9px}
+.between{justify-content:space-between}
+.flex,.between{min-width:0}
+.top{position:sticky;top:0;z-index:8;background:var(--nav);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{height:74px;display:flex;align-items:center;gap:clamp(35px,5vw,80px)}
+.brand{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:20px;font-weight:750;letter-spacing:-.5px;white-space:nowrap}
+.brand svg{width:37px;height:37px}
+.navlinks{gap:clamp(18px,2.6vw,40px);height:100%}
+.navlinks a{display:flex;align-items:center;color:var(--muted);height:100%;position:relative;font-size:15px;font-weight:500;white-space:nowrap}
+.navlinks a[aria-current],.navlinks a:hover{color:var(--green);font-weight:650}
+.navlinks a[aria-current]:after{content:"";height:3px;background:currentColor;border-radius:3px;position:absolute;bottom:0;left:2px;right:2px}
+.actions{margin-left:auto;position:relative;gap:12px}
+.btn{height:39px;justify-content:center;padding:0 15px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-weight:550;background:var(--paper);white-space:nowrap}
+.btn:hover,.menu button:hover,.rowbtn:hover,.close:hover{background:var(--soft)}
+.primary{background:#12654e;color:white;border-color:transparent}
+.primary:hover{background:#0a513d}
+.menu{border:1px solid var(--line);border-radius:14px;padding:6px;background:var(--paper);box-shadow:0 10px 36px #13271e24;position:absolute;right:0;top:48px;width:203px;z-index:5}
+.menu button{display:flex;align-items:center;gap:9px;width:100%;padding:11px 12px;border-radius:9px}
+.title{margin:31px 0 23px;gap:14px}
+.title>.flex{gap:14px}
+.pill{display:inline-flex;font-weight:550;font-size:12px;padding:4px 10px;color:var(--green);background:var(--chip);border-radius:20px;gap:6px;line-height:1.55;white-space:nowrap}
+.pill.amber{background:var(--gold);color:var(--amber)}
+.pill.grey{background:var(--soft);color:var(--muted)}
+.pill .icon,.link .icon{width:16px;height:16px}
+.meta{color:var(--muted);font-size:14px;gap:12px}
+.meta b{color:var(--ink);font-weight:550}
+.divider{width:1px;height:14px;background:var(--line)}
+.grid,.metrics,.stack,.pair{display:grid;gap:20px;min-width:0}
+.grid{grid-template-columns:minmax(0,1.9fr) minmax(344px,1fr)}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stack{align-content:start}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;min-width:0}
+.link{color:var(--green);gap:4px;font-size:13px;font-weight:570;white-space:nowrap;min-height:30px}
+.link:hover{text-decoration:underline}
+.muted,small{font-size:13px;color:var(--muted);font-weight:400}
+.chartCard{padding:23px 26px 17px}
+.chartTop{align-items:flex-start;gap:0}
+.legendTitle{font-size:15px;font-weight:600}
+.legendTitle .muted{margin-left:7px}
+.seg{display:flex;padding:4px;border-radius:11px;background:var(--soft);gap:2px}
+.seg button{color:var(--muted);padding:6px 15px;line-height:1.5;border-radius:8px;font-weight:500;font-size:13px;white-space:nowrap}
+.seg button:hover{color:var(--green)}
+.seg button[aria-pressed=true]{background:var(--paper);color:var(--green);font-weight:650;box-shadow:0 1px 5px #0e423516}
+.bigNum{font-size:48px;font-weight:630;letter-spacing:-1.9px;line-height:1.18}
+.bigNum span,.metric strong span,.goalNum span{font-size:19px;color:var(--muted);font-weight:500;letter-spacing:0;margin-left:5px}
+.kpi{gap:13px;margin:7px 0 6px;align-items:baseline;flex-wrap:wrap}
+.kpi .pill{font-size:13px}
+.kpi .muted{margin-left:-6px}
+.chart{height:216px;position:relative;min-width:0;margin-top:6px}
+.chart svg{overflow:visible;display:block}
+.chart text{font:12px -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;fill:var(--muted)}
+.chart text.tag{font-weight:650;font-size:13px;fill:var(--ink)}
+.dot{position:absolute;border-radius:50%;width:36px;height:36px;transform:translate(-50%,-50%)}
+.dot:hover,.dot:focus-visible{background:#15846620}
+.tip{position:absolute;pointer-events:none;transform:translate(-50%,-100%);z-index:2;border-radius:9px;padding:7px 12px;background:#153c32;color:white;font-size:13px;white-space:nowrap;box-shadow:var(--shadow)}
+.goal{background:#e8f1e8;position:relative;overflow:hidden;isolation:isolate;border:1px solid #1d624816;color:#173e33;padding:23px 26px;min-height:336px}
+.goal .art{position:absolute;inset:0;z-index:-1;width:100%;height:100%;display:block}
+.goal h2{font-size:16px}
+.goal .link{color:#2e5c4d}
+.goalNum{font-weight:620;font-size:39px;letter-spacing:-1.3px;line-height:1.15;margin:13px 0 10px}
+.goalNum span{color:#386053;font-size:18px}
+.goalNum small{font-size:13px;margin-left:12px;color:#385e51;letter-spacing:0}
+.goal .rail{height:7px;background:#17473120;overflow:visible}
+.goal .rail i{background:#1b725a;position:relative}
+.goal .rail i:after{content:"";width:9px;height:9px;border:2px solid white;border-radius:50%;background:#1b725a;position:absolute;right:-6px;top:-3px;box-shadow:0 1px 4px #16312e40}
+.goal .meta{font-size:13px;margin-top:9px;color:#30564a}
+.goal .meta b{color:#144839}
+.goalFoot{position:absolute;bottom:18px;left:26px;right:26px;color:#fff;font-weight:500;font-size:14px;text-shadow:0 1px 5px #13392e}
+.goalFoot b{font-size:15px}
+.metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.metric{padding:19px 21px;position:relative;text-align:left}
+.metric:hover{border-color:var(--tone);box-shadow:0 4px 14px #13372d0d}
+.metric .flex{font-weight:550;gap:8px}
+.symbol{background:color-mix(in srgb,var(--tone) 11%,transparent);color:var(--tone);width:30px;height:30px;border-radius:10px;display:grid;place-items:center}
+.metric strong{display:block;font-size:30px;letter-spacing:-1px;line-height:1.3;margin:9px 0 3px}
+.metric strong span{font-size:15px}
+.metric .spark{position:absolute;right:18px;top:49px;width:35%;height:47px}
+.metric small{font-size:12px}
+.metric small b{font-weight:600;color:var(--ink);margin-left:5px}
+.sectionhead{margin-bottom:16px;min-height:30px}
+.sectionhead .flex{gap:13px}
+.sectionhead small{font-size:13px}
+.weekrow{display:grid;grid-template-columns:1.18fr 1.07fr 1fr .95fr .75fr .8fr 16px;align-items:center;gap:6px;width:100%;text-align:left;line-height:1.45;font-size:14px;border-bottom:1px solid var(--line);min-height:52px;padding:0 10px}
+.weekrow:last-child{border:0}
+.narrow{display:none}
+.weekrow .icon{width:15px;height:15px;color:var(--muted)}
+.weekrow.head{background:var(--soft);border:0;border-radius:8px;height:37px;min-height:0;font-size:12px;color:var(--muted)}
+.weekrow small{font-size:12px;margin-left:6px}
+.weekrow em{color:var(--green);font-size:12px;font-style:normal}
+.weekrow .pill{font-size:11px;padding:3px 7px}
+.weekrow:enabled:hover{background:var(--soft)}
+.weekrow.current{background:color-mix(in srgb,var(--chip) 58%,transparent);color:var(--green)}
+.track{margin:0 0 17px}
+.track .between{font-size:14px;margin-bottom:8px}
+.track b{font-size:16px}
+.track small{font-size:12px}
+.rail{height:6px;border-radius:10px;background:var(--soft);overflow:hidden}
+.rail i{display:block;height:100%;background:var(--tone);width:var(--pct);border-radius:inherit}
+.note{background:var(--soft);font-size:13px;border-radius:12px;padding:13px 16px;color:var(--muted);line-height:1.75}
+.note b,.muted strong{color:var(--ink)}
+.note a,.refs a{text-decoration:underline;text-underline-offset:3px}
+.foot{margin:25px auto 35px;color:var(--muted);font-size:12px}
+input,select,textarea{padding:10px 13px;background:var(--paper);border-radius:10px;border:1px solid var(--line);min-width:0;max-width:100%}
+textarea{width:100%;resize:vertical;line-height:1.9}
+.filters{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.filters input{flex:1}
+.dayCard{padding:18px 22px}
+.dayCard summary{display:flex;gap:20px;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+.dayCard summary:hover h3{color:var(--green)}
+.dayCard summary>div:nth-child(2){margin-left:auto;text-align:right}
+details[open] summary>.icon{transform:rotate(90deg)}
+.dayBody{border-top:1px solid var(--line);margin-top:15px;padding-top:14px}
+.dayStats{display:flex;gap:8px 22px;flex-wrap:wrap;font-size:13px;margin-bottom:14px}
+.dayStats b{margin-left:6px}
+.meal{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line)}
+.meal b{font-weight:550;color:var(--green)}
+.meal small{text-align:right}
+.dayBody .note{margin-top:11px}
+.dayBody h3{margin:12px 0 8px}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:separate;border-spacing:0;text-align:left;font-size:14px}
+td,th{padding:12px;border-bottom:1px solid var(--line);line-height:1.7;vertical-align:top}
+th{background:var(--soft);font-weight:500;white-space:nowrap;color:var(--muted);font-size:13px}
+tr:last-child td{border:0}
+td:first-child{font-weight:550}
+.measure td,.measure th{white-space:nowrap;padding:11px 9px}
+.measure td:first-child,.measure th:first-child{position:sticky;left:0;background:var(--paper)}
+.measure th:first-child{background:var(--soft)}
+tbody tr:hover td{background:var(--soft)}
+.tableCard .note{margin-top:16px}
+.rowlist>div{padding:14px 0;border-top:1px solid var(--line)}
+.rowlist>div:last-child{padding-bottom:0}
+.rowlist h3{margin-bottom:5px}
+.rowlist p{line-height:1.8}
+.rowlist .muted{margin-top:4px}
+.calc{display:grid;grid-template-columns:1.5fr 1fr 1.1fr;gap:16px;align-items:end}
+.calc label{font-size:13px;color:var(--muted)}
+.calc input,.calc select{display:block;color:var(--ink);width:100%;font-size:15px;height:46px;margin-top:7px}
+.calc output{background:var(--chip);color:var(--green);font-weight:600;padding:11px 16px;border-radius:12px}
+#gramsNote{margin:12px 0 18px}
+.refs{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}
+dialog{padding:0;max-width:min(680px,94%);width:100%;border:none;border-radius:22px;background:var(--paper);color:var(--ink);max-height:88vh;max-height:88dvh}
+dialog::backdrop{background:#0a251f68;backdrop-filter:blur(3px)}
+body:has(dialog[open]){overflow:hidden}
+.dialogTop{position:sticky;top:0;background:var(--paper);z-index:2;padding:18px 24px;border-bottom:1px solid var(--line)}
+#details{padding:18px 24px 24px}
+#details .dayBody{margin:0;padding:0;border:0}
+.close{border-radius:50%;width:36px;height:36px;display:grid;place-items:center}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);font-size:14px;padding:12px 20px;background:#163e34;color:#fff;border-radius:13px;z-index:12;white-space:nowrap;box-shadow:0 6px 24px #14372d24}
+@media screen and (prefers-color-scheme:dark){
+  .goal{background:#173f3b;color:#f1f9ed;border-color:var(--line)}
+  .goal .link,.goal .meta,.goalNum span,.goalNum small{color:#d6efe3}
+  .goal .meta b{color:#fff}
+  .goal .rail{background:#ffffff33}
+  .goal .rail i,.goal .rail i:after{background:#89e1bd}
+  .goal .rail i:after{border-color:#205c50}
+  #sky stop:nth-child(1){stop-color:#193a39}
+  #sky stop:nth-child(2){stop-color:#245752}
+  #sky stop:nth-child(3){stop-color:#6c9f8d}
+  .art>circle:first-of-type{fill:#ffefbf}
+  .art>path[stroke]{stroke:#e5f1e8}
+  .art>g[fill]{filter:brightness(.78)}
+}
+.metric[aria-pressed=true]{border-color:var(--tone)}
+.dayCard .dayStats>.pill{display:none}
+@media(max-width:1070px){
+  .grid{grid-template-columns:minmax(0,1.75fr) minmax(310px,1fr)}
+  .card{padding:19px}
+  .goal{min-height:338px}
+  .weekrow{padding:0 6px;font-size:13px}
+  .weekrow small{margin-left:3px}
+  .weekrow .pill{padding:3px 5px}
+  .metric .spark{right:12px;width:32%}
+  .goalFoot{left:19px;right:19px}
+  .seg button{padding:6px 11px}
+  .measure td,.measure th{padding:10px 8px;font-size:13px}
+  .topin{gap:29px}
+}
+@media(max-width:930px){
+  .wrap{width:94%}
+  .grid,.pair{grid-template-columns:1fr}
+  .grid,.metrics,.stack,.pair{gap:15px}
+  .hero{grid-template-columns:minmax(0,1.6fr) minmax(278px,1fr)}
+  .chartTop{flex-wrap:wrap}
+  .legendTitle .muted{font-size:12px}
+  .brand{font-size:18px}
+  .topin{gap:23px}
+  .navlinks{gap:16px}
+  .navlinks a{font-size:14px}
+  .actions{gap:7px}
+  .btn{padding:0 11px}
+  .metric{padding:15px}
+  .metric .spark{right:9px;width:32%;height:31px;top:58px}
+  .goalNum{font-size:33px}
+  .goalNum small{font-size:12px;margin-left:6px}
+  .goalNum span{font-size:16px}
+  .weekrow small{margin-left:7px}
+  .calc{grid-template-columns:1fr 1fr}
+  .calc output{grid-column:1/-1}
+}
+@media(max-width:760px){
+  .wrap{width:calc(100% - 32px)}
+  .topin{display:grid;grid-template-columns:1fr auto;grid-template-rows:59px 43px;height:auto;gap:0}
+  .navlinks{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:8px}
+  .brand svg{width:31px;height:31px}
+  .brand{gap:7px}
+  .btn{font-size:13px;gap:6px;height:36px}
+  .btn .icon{width:16px}
+  .menu{top:43px}
+  .title{margin:22px 0 17px;flex-wrap:wrap;gap:8px}
+  .title>.flex{gap:10px}
+  h1{font-size:24px}
+  h2{font-size:17px}
+  .hero{grid-template-columns:1fr}
+  .metrics{grid-template-columns:repeat(2,1fr);gap:12px}
+  .metric{padding:16px}
+  .metric .spark{height:38px;width:36%;top:52px;right:13px}
+  .metric strong{font-size:26px}
+  .goal{min-height:334px}
+  .goalNum{margin:5px 0 9px}
+  .goal .meta{margin-top:6px}
+  .goalFoot{bottom:12px;font-size:13px}
+  .goalFoot b{font-size:14px}
+  .chart{height:190px}
+  .bigNum{font-size:42px}
+  .chartCard{padding-bottom:10px}
+  .weekrow{grid-template-columns:1.1fr 1.2fr .92fr .93fr .8fr 12px;font-size:12px;gap:4px}
+  .weekrow>:nth-child(5){display:none}
+  .weekrow small{display:block;margin:1px 0 0;font-size:11px}
+  .weekrow.head{font-size:11px}
+  .weekrow em{font-size:11px}
+  .foot{flex-wrap:wrap;justify-content:center}
+  .dayCard summary{gap:8px}
+  .dayCard summary h3{font-size:14px}
+  .dayCard summary .flex{flex-wrap:wrap;gap:6px}
+  .dayCard summary>div:nth-child(2){flex:none;font-size:13px}
+  .dayStats{gap:8px 14px}
+  .meal{grid-template-columns:36px 1fr;gap:3px 8px}
+  .meal small{grid-column:2;text-align:left;font-size:12px}
+  .dialogTop,#details{padding:16px}
+  .scroll{margin:0 -5px}
+  .measure td,.measure th,td,th{font-size:12px;padding:9px 7px}
+  .stacked thead{display:none}
+  .stacked tbody,.stacked tr{display:block}
+  .stacked tr{padding:9px 0;border-top:1px solid var(--line)}
+  .stacked td{display:block;border:none;font-size:14px;padding:3px 6px}
+  .stacked td:first-child{font-weight:650}
+  .stacked td:not(:first-child)::before{content:attr(data-label) "　";font-size:12px;color:var(--muted)}
+  .calc{grid-template-columns:1.7fr 1fr;gap:10px}
+  input,select,.calc input,.calc select{font-size:16px}
+  .filters input{width:100%;flex:auto}
+  .filters select{flex:1}
+  .sectionhead .flex{gap:6px}
+  .meta{font-size:13px}
+  .title .meta{width:100%}
+  .sectionhead small{font-size:12px}
+}
+@media(max-width:490px){
+  .card{border-radius:16px;padding:16px}
+  .metric{padding:13px}
+  .metric .spark{width:30%;height:30px;right:10px;top:53px}
+  .metric .flex{font-size:13px}
+  .metric small,.legendTitle .muted{font-size:11px}
+  .chartCard{padding-bottom:8px}
+  .chartTop{position:relative}
+  .legendTitle .muted{display:block;margin:2px 0 0}
+  .seg button{padding:6px 9px;font-size:12px}
+  .kpi{margin-top:6px;gap:10px}
+  .kpi .muted{font-size:12px}
+  .goal{min-height:310px}
+  .actions .btn{padding:0 9px}
+  .btn.primary .icon{display:none}
+  .weekrow{padding:0 2px}
+  .weekrow{grid-template-columns:1fr 1.25fr 1fr .95fr 12px}
+  .weekrow>:nth-child(6){display:none}
+  .weekrow .narrow{display:block;margin-top:2px}
+  .weekrow:has(.narrow) small{display:none}
+  .weekrow .narrow .pill.grey{color:var(--green)}
+  .weekrow .pill{font-size:10px;padding:1px 5px}
+  .sectionhead{margin-bottom:12px}
+  .weekrow.head{height:32px}
+  .dayCard summary .pill{font-size:11px}
+}
+@media(max-width:370px){
+  .wrap{width:calc(100% - 22px)}
+  .brand{font-size:16px}
+  .btn{font-size:12px}
+  .metric .spark{width:25%;right:7px}
+  .metric strong{font-size:23px}
+  .metric small{font-size:10px}
+  .metric{padding:11px}
+  .seg button{padding:6px}
+  .bigNum{font-size:36px}
+  .kpi .pill{padding:3px 6px}
+  .goalNum{font-size:31px}
+  .weekrow{font-size:11px}
+  .navlinks a{font-size:13px}
+  .sectionhead .flex{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  :root{color-scheme:light;--bg:white;--paper:white;--ink:#15251e;--muted:#465951;--green:#17543e;--line:#d8dfda;--soft:#f6f8f7;--chip:#f0f7f3;--amber:#783612;--gold:#fff7ec}
+  body{font-size:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .top,.link,.filters,.seg,.toast,dialog,.calc,#gramsNote,.weekrow .icon,.dot,.tip{display:none!important}
+  .wrap{width:100%}
+  .grid,.pair,.stack{display:block}
+  .card,.title{margin:0 0 12px;padding:12px;break-inside:avoid;box-shadow:none}
+  .hero{display:grid;grid-template-columns:1.6fr 1fr;gap:10px}
+  .metrics{grid-template-columns:repeat(4,1fr);gap:10px}
+  .metric .spark{display:none}
+  .metric strong{font-size:22px}
+  .chart{height:170px}
+  .goal{min-height:270px}
+  .goalNum{font-size:28px}
+  .goalNum small{font-size:11px}
+  .weekrow{min-height:32px;font-size:12px}
+  .weekrow small{display:inline;margin-left:4px}
+  .scroll{overflow:visible}
+  .measure th,.measure td,th,td{font-size:10px;padding:5px 3px}
+  .tableCard{break-inside:auto}
+  tr,.rowlist>div{break-inside:avoid}
+  .title{padding:0;margin-top:6px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap topin">
+    <a href="#overview" class="brand" aria-label="减脂档案首页">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#12654e"/><circle cx="27.7" cy="11.7" r="3.3" fill="#f6d48b"/><path d="M5.5 26 15 12l6.2 9.5 3.6-5L34 29H11.5L17 21" fill="none" stroke="#f4fff8" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      减脂档案
+    </a>
+    <nav class="navlinks" aria-label="档案分区">
+      <a href="#overview">总览</a><a href="#diary">每日记录</a><a href="#body">身体数据</a><a href="#plan">饮食与训练</a>
+    </nav>
+    <div class="actions">
+      <button id="copy" class="btn primary"><i data-icon="copy"></i>复制摘要</button>
+      <button id="export" class="btn" aria-expanded="false" aria-controls="menu"><i data-icon="download"></i>导出</button>
+      <div class="menu" id="menu" hidden>
+        <button data-file="md"><i data-icon="book"></i>完整档案 · Markdown</button>
+        <button data-file="每日汇总"><i data-icon="table"></i>每日汇总 · CSV</button>
+        <button data-file="周测"><i data-icon="table"></i>周测数据 · CSV</button>
+        <button data-file="print"><i data-icon="print"></i>打印当前页面</button>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="main"><noscript>请启用 JavaScript 或直接查看同目录的减脂日志.md。</noscript></main>
+<footer class="wrap between foot"><span id="footDate"></span><span class="flex"><i data-icon="lock"></i>本地档案 · 数据仅保存在文件中</span></footer>
+<dialog id="dialog" aria-labelledby="modalTitle"><div class="between dialogTop"><h2 id="modalTitle"></h2><button aria-label="关闭" class="close" id="close"><i data-icon="close"></i></button></div><div id="details"></div></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<script id="archive" type="application/json">{"md":"# 个人减脂档案与日志 · v4.1\n\n\u003c!-- 摘要开始 -->\n## 截至 2026-12-18 周五 · 第 39 天 · 下次称重 2026-12-19 周六\n\n- 最近周测 2026-12-12，79.6 kg（159.2 斤），较起点 85.0 kg 减少 5.4 kg。BMI 28.2，体脂率 25.4%，骨骼肌 31.0 kg。\n- 个人计划为每周减 0.3–0.6 kg，每天 1700–1800 kcal，蛋白质 ≥120 g，工作日约 12000 步，核心训练每周 3 次。\n- 本周有 4 天饮食估算，其中 1 天待核。日均 1446–1668 kcal，蛋白质 108–126 g。已记核心 2 次、髋膝练习 3 天。\n- 早餐未吃。昨晚 23:04 入睡、6:00 醒，约 6.9 h。早餐未吃，午晚餐待记。\n\u003c!-- 摘要结束 -->\n\n[打开离线看板](减脂数据档案.html) · [周测](#周测) · [每日汇总](#每日汇总) · [逐餐记录](#逐餐记录) · [饮食搭配](#饮食搭配) · [记录规则](#记录规则)\n\n## 目前怎么安排\n\n男，30 岁，身高 168 cm，久坐办公。外卖和食堂为主，家里用小煮锅，偏好热饭热菜。使用小米手环 9 Pro 和小米体脂秤 S400。膝盖不适时先减少负荷，居家训练避开跳跃。\n\n### 当前计划\n\n| 项目 | 个人目标 | 怎么执行 |\n|---|---|---|\n| 每周变化 | 减 0.3–0.6 kg | 看数周趋势，同时记腰围、动作表现和精力。单次读数不触发自动减餐或加步。 |\n| 热量 | 1700–1800 kcal | 先保证三餐。晚餐有肉、有菜也有主食，忙时留一份方便的加餐。 |\n| 蛋白质 | ≥120 g | 分到几餐，例子为早餐 30 g、午餐 40 g、晚餐 35 g、加餐 15 g。 |\n| 蔬菜 | ≥400 g | 午晚餐各安排一份，速冻菜心也算。 |\n| 步行 | 工作日约 12000 步 | 早 3000、午 4000、晚 3000、零散活动 2000。以膝盖舒适为先，周末随意。 |\n| 核心 | 每周 3 次 | 周一、三、五各约 15 分钟。周二、四休息，周末机动。 |\n| 髋膝练习 | 工作日约 10 分钟 | 从 12/14 开始记录，留意左右差异、疼痛和稳定性。 |\n| 睡眠 | 23:00 前上床，7–8 小时 | 21:30 把手机放客厅，22:00 洗澡，睡前放松。入睡时间与时长分开记。 |\n| 称重 | 周六早晨一次 | 起床如厕后、早餐前，秤归零，尽量用同一位置和相近衣着。周日休息。 |\n\n以上为 2026-12-17 移交的个人计划，可按饥饿感、恢复情况和专业建议调整。原档案另记脂肪 55–70 g、碳水 120–140 g、饮水 2500–3000 ml。三项营养素若按蛋白质 120 g、脂肪 55 g、碳水 120 g 组合，约为 1455 kcal，低于热量目标。不要为了逐项卡在下沿而少吃或强行凑量。\n\n### 阶段目标\n\n| 时间 | 体重 kg | 体脂率 % | 复盘重点 |\n|---|---|---|---|\n| 2026-12-19 | 79.0–79.3 | — | 周六晨称，复查腰围，看看训练是否更吃力 |\n| 2026-12-26 | 78.5–78.8 | — | 对照两周饮食、睡眠与步行 |\n| 2027-01-02 | 78.0–78.5 | — | 跨年复盘，按实际情况调整 |\n| 2027 年 1 月底 | 75–77 | 20–22 | 阶段方向，同时跟踪腰围是否接近 95 cm 以下 |\n| 2027 年 3 月 | 72–74 | 17–18 | 观察力量和围度变化 |\n| 2027 年 4–5 月 | 70–72 | 15–17 | 长期意向，按恢复和可持续性调整 |\n\n这里列的是个人希望达到的范围。日期可以调整，不据此推算每天必须减少多少脂肪。\n\n## 身体数据\n\n### 周测\n\n| 日期 | 体重 kg | 体脂率 % | 脂肪 kg | 肌肉 kg | 骨骼肌 kg | 内脏脂肪等级 | 腰臀比 | 腰围 cm | 基础代谢 kcal |\n|---|---|---|---|---|---|---|---|---|---|\n| 2026-11-10 | 85.0 | ~27.5 | ~23.0 | ~57.5 | ~31.5 | 11 | 0.9+ | ~100 | 1681 |\n| 2026-11-17 | 82.8 | 26.7 | 22.1 | 57.4 | 31.5 | 11 | 0.8 | — | — |\n| 2026-11-22 | 82.8 | 26.7 | 22.1 | 57.4 | 31.5 | 11 | 0.8 | — | 1683 |\n| 2026-11-29 | 81.9 | 26.2 | 21.5 | 57.2 | 31.4 | 10 | 0.7 | — | 1675 |\n| 2026-12-06 | 81.3 | 25.9 | 21.1 | 56.9 | 31.6 | 10 | 0.7 | 98–99 | 1670 |\n| 2026-12-12 | 79.6 | 25.4 | 20.2 | 56.1 | 31.0 | 10 | 0.7 | — | 1653 |\n\n- 保留原日志 11/17 和 11/22 两笔同值记录，暂无法确认是否独立测量。11/27 也提及 81.9 kg，周测沿用 11/29。临时晨秤 12/08 为 80.8 kg、12/11 为 80.1 kg，单独留存。\n- 12/06 至 12/12 相隔 6 天，体重减少 1.7 kg。体脂秤肌肉量估值减少 0.8 kg，骨骼肌估值减少 0.6 kg。12/08 的骨骼肌临时读数为 31.1 kg。水分及测量条件会影响估值，31.0 kg 作为观察点，不能由此确认肌肉损失或原因。\n- BMI 按体重除以 1.68² 重算。原档案 BMI 依次为 30.1、11/22 的 28.7、11/29 的 28.3、12/06 的 28.1、12/12 的 27.5。建议核对设备中的身高设置。\n- 手环静息心率自报约 62–72 次/分。旧表 90–100、62、94、72、87 的测量条件不同，12/12 的 87 为站立瞬时值，不串成静息趋势。\n- 其他设备读数按 11/22、11/29、12/06、12/12 排列。肌肉率为 68.9%、70.3%、70.0%、70.6%。身体年龄均为 26。12/06 和 12/12 骨盐量均为 3.2 kg。12/12 蛋白率 16.7%，去脂体重原记 59.3 kg。\n\n## 生活记录\n\n### 每日汇总\n\n| 日期 | 记录状态 | 热量 kcal | 蛋白质 g | 日常步数 | 核心 分:秒 | 髋膝练习 | 入睡 | 睡眠 h | 说明 |\n|---|---|---|---|---|---|---|---|---|---|\n| 2026-12-03 | 部分 | 1060 | 70 | 6000 | — | — | — | — | 仅截至 14:20，蔬菜约 60 g。12/04–06 缺逐餐记录。 |\n| 2026-12-07 | 估算 | 1370–1560 | 121–128 | 12000 | 16:09 | — | — | — | 两日牛肉共 250 g，按复核量分配。 |\n| 2026-12-08 | 估算 | 1555–1815 | 121–134 | 13000 | 休息 | — | 01:00 | 6 | 另记热身 10:50，未计入核心。 |\n| 2026-12-09 | 估算 | 1350 | 125 | 18000 | 16:02 | — | — | — | 未计未确认的加餐，蔬菜约 130 g。 |\n| 2026-12-10 | 估算 | 1225–1300 | 107–110 | 14000 | 休息 | — | — | — | 蔬菜约 100 g，牛肉含牛筋。 |\n| 2026-12-11 | 估算 | 1710–1750 | 117 | 20000 | 16:25 | — | — | — | 蔬菜约 230 g，当周第三次核心。 |\n| 2026-12-12 | 估算 | 2650 | 135 | — | — | — | 23:00 | — | 晨称后安排喜欢的午餐。踏步和平板无准确步数。 |\n| 2026-12-13 | 未记 | — | — | — | — | — | — | — | 周日休息，未逐餐记录。 |\n| 2026-12-14 | 估算 | 1230–1270 | 102–105 | 12000 | 18:36 | 已做 | 22:40 | — | 按移交范围，原逐餐合计为 1285 kcal、110 g。 |\n| 2026-12-15 | 估算 | 1745–1910 | 133–148 | 13000 | 休息 | 已做 | 23:00 | — | 含晚间加餐。午餐明细缺失，原日志合计约 1855 kcal、137 g。 |\n| 2026-12-16 | 待核 | 1310–1380 | 109–117 | 12000 | 18:42 | 已做 | 23:00 | — | 移交估算与逐餐数据冲突，关东煮分量未知，详见核对说明。 |\n| 2026-12-17 | 估算 | 1500–2110 | 88–134 | 12000 | 休息 | — | — | — | 周四为休息日（用户确认），无核心训练。三餐粗估，未计未报加餐；步数 12000 已补。 |\n| 2026-12-18 | 部分 | — | — | — | — | — | 23:04 | 6.9 | 昨晚 23:04 入睡、6:00 醒，约 6.9 h。早餐未吃，午晚餐待记。 |\n\n### 核对说明\n\n| 日期 | 差异 | 采用方式 |\n|---|---|---|\n| 12/14 | 原逐餐 440＋650＋195＝1285 kcal，蛋白质 110 g。原日志入睡为 22:40–23:00。 | 周表取移交版范围和时间，逐餐保留旧估值，不混加。 |\n| 12/15 | 旧日志加餐前约 1330 kcal、116 g，加餐后约 1855 kcal、137 g。午餐明细缺失。 | 旧合计落在移交范围内，加餐仅计算一次。 |\n| 12/16 | 原三餐相加约 1390–1450 kcal、116–120 g。旧日志记约 1415 kcal、118 g。移交提到关东煮，但全天范围低于旧三餐。 | 按移交估算暂列，关东煮内容及是否已含待核。奶、两蛋、坚果是备选，不计为已吃。 |\n| 12/17 | 移交附注提及 18 分钟训练，与周表休息安排冲突。 | 用户确认 12/17 为休息日，不记核心训练。12/16 按周表记 18:42。 |\n\n### 逐餐记录\n\n| 日期 | 餐次 | 内容与分量 | 热量 kcal | 蛋白质 g |\n|---|---|---|---|---|\n| 2026-12-03 | 早餐 | 水煮蛋、茶叶蛋、肉包各 1 个，豆浆约 350 ml | 480 | 25 |\n| 2026-12-03 | 午餐 | 16 元称重菜约 268 g，鸭胸 2 片、虾 3 只、去皮鸡腿、西兰花，另加米饭 200 g | 580 | 45 |\n| 2026-12-07 | 早餐 | 鸡蛋 2 个、牛奶、麦片 40 g、坚果脆 15 g | 430–470 | 28–29 |\n| 2026-12-07 | 午餐 | 鸡腿、黑鱼片 50 g、鸡丁 20 g、青椒塞肉、西兰花、菠菜、米饭 200 g、番茄蛋汤 | 680–800 | 58–64 |\n| 2026-12-07 | 晚餐 | 牛肉 135 g、水果黄瓜 2 根 | 255–290 | 42 |\n| 2026-12-08 | 早餐 | 鸡蛋 2 个、牛奶、麦片 70 g、坚果脆 15 g | 560–600 | 31–33 |\n| 2026-12-08 | 午餐 | 汤面、鸡腿、虎皮卤蛋、肉丝油豆腐木耳浇头，半碗面汤 | 790–1000 | 55–67 |\n| 2026-12-08 | 晚餐 | 卤牛肉 115 g、水果黄瓜 1 根 | 200–215 | 35 |\n| 2026-12-09 | 早餐 | 燕麦 50 g、坚果脆 15 g、脱脂奶 250 ml、鸡蛋 2 个 | 490–520 | 29–31 |\n| 2026-12-09 | 午餐 | 猪血 50 g、虾 4 只、菠菜和西兰花各 50 g、小黄鱼、米饭 200 g、番茄蛋汤 | 580–620 | 50–55 |\n| 2026-12-09 | 晚餐 | 牛肉 140 g、水果黄瓜 1 根 | 270–285 | 42 |\n| 2026-12-10 | 早餐 | 燕麦 40 g、坚果脆 15 g、脱脂奶、水煮蛋 2 个 | 455–470 | 28–29 |\n| 2026-12-10 | 午餐 | 蹄髈 20 g、腰花 15 g、西兰花 60 g、山药木耳 40 g、鸡腿、米饭 130 g、番茄蛋花汤 | 480–520 | 33–36 |\n| 2026-12-10 | 晚餐 | 卤牛肉 170 g，约三分之一为牛筋，水果黄瓜 1 根 | 255–275 | 43–46 |\n| 2026-12-11 | 早餐 | 脱脂奶 250 ml、麦片 40 g、坚果脆 15 g、鸡蛋 2 个 | 455 | 28–29 |\n| 2026-12-11 | 午餐 | 虾 4 只、西兰花 50 g、菠菜 30 g、娃娃菜 50 g、卤鸡腿、米饭 200 g | 520–560 | 42–45 |\n| 2026-12-11 | 晚餐 | 砂锅黄焖鸡，千张丝约 70 g、鸡块约 100 g、青菜约 100 g、浓汤，米饭约 220 g | 710–750 | 45–47 |\n| 2026-12-12 | 早餐 | 牛奶 250 ml、麦片 40 g、坚果脆 15 g、牛肉 15 g | 340 | 20 |\n| 2026-12-12 | 午餐 | 五花肉约 110–120 g、见手青笋丁水饺 330 g、鸡蛋 2 个、牛肉 20 g | 1540–1620 | 60–65 |\n| 2026-12-12 | 晚餐 | 干烧排骨鸡公煲双拼、小份米饭 | 700–850 | 50–55 |\n| 2026-12-14 | 早餐 | 鸡蛋 2 个、麦片 40 g、牛奶 200 ml、坚果脆 15 g | 440 | 26 |\n| 2026-12-14 | 午餐 | 大鸡腿、翅根 2 个、虾 2 只、西兰花 60 g、绿叶菜 40 g、米饭 200 g、番茄蛋汤 | 650 | 47 |\n| 2026-12-14 | 晚餐 | 鸡胸肉 150 g、黄瓜 100 g、小番茄 100 g | 195 | 37 |\n| 2026-12-15 | 早餐 | 麦片 40 g、牛奶 200 ml、水煮蛋和茶叶蛋各 1 个 | 365 | 24–25 |\n| 2026-12-15 | 晚餐 | 鸡胸肉 150 g、黄瓜和小番茄合计 200 g | 195 | 36 |\n| 2026-12-15 | 加餐 | 水饺 7 个、青菜 100 g、牛肉 10 g、坚果脆 15 g | 525 | 21 |\n| 2026-12-16 | 早餐 | 麦片 40 g、坚果脆 15 g、牛奶 230 ml、水煮蛋 2 个 | 450 | 27–28 |\n| 2026-12-16 | 午餐 | 虾 3 只、鸡爪 1 只、翅根 2 个、辣椒炒蛋 60 g、牛腩 50 g、木耳 10 g、米饭 200 g | 740–800 | 53–56 |\n| 2026-12-16 | 晚餐 | 鸡胸肉 150 g、水煮黄瓜 100 g、速冻青菜 100 g | 200 | 36 |\n| 2026-12-16 | 加餐 | 关东煮，品种和分量待核 | — | — |\n| 2026-12-17 | 早餐 | 鸡蛋 3 个 | 180–240 | 18–21 |\n| 2026-12-17 | 午餐 | 汤面、鸡腿 | 600–850 | 30–45 |\n| 2026-12-17 | 晚餐 | 草本酸辣金汤，鸭血 3 块、鹌鹑蛋 3 个、鸡蛋 2 个（订单 1 个＋另加 1 个）、百叶包 1 个、菠菜 50 g、西兰花 3 块、红肠 2 片、鱼豆腐 2 个、撒尿肉丸、潮汕牛筋风味丸、福州风味丸各 2 个、火锅油条 1 个 | 720–1020 | 40–68 |\n| 2026-12-18 | 早餐 | 未吃 | 0 | 0 |\n\n### 手环训练\n\n| 日期 | 类型 | 时长 分:秒 | 平均心率 | 峰值心率 | 活动 kcal | 备注 |\n|---|---|---|---|---|---|---|\n| 2026-12-07 | 核心 | 16:09 | 139 | 155 | 164 | 5 个动作，有氧 12:15 |\n| 2026-12-08 | 热身 | 10:50 | 124 | 141 | 96 | 自由活动，总消耗显示 113 |\n| 2026-12-09 | 核心 | 16:02 | 142 | 161 | 154 | 有氧 13:30 |\n| 2026-12-11 | 核心 | 16:25 | 139 | 153 | 165 | 热身 00:16，有氧 12:23 |\n| 2026-12-14 | 核心 | 18:36 | 122 | 151 | 141 | 手环模式为自由活动 |\n| 2026-12-16 | 核心 | 18:42 | — | — | — | 来自移交周表 |\n\n## 饮食与训练\n\n### 饮食搭配\n\n| 场景 | 推荐搭配 | 记录提示 |\n|---|---|---|\n| 热早餐 | 水饺 7–8 个、牛肉 100 g、鸡蛋和牛奶，按食量组合 | 用包装总重除以个数估每只重量 |\n| 日常早餐 | 鸡蛋 2 个、热牛奶泡燕麦 40 g、坚果脆 15 g，可加牛肉 30–40 g | 赶时间可以换成牛肉、鸡蛋和热奶 |\n| 称重快餐 | 鸡腿或鱼虾、两种蔬菜、米饭和清汤 | 同价称重菜净价 ÷ 2.98 × 50 约得克数，另算米饭、汤，注意骨头重量 |\n| 鸡腿饭 | 鸡腿、炖蛋、蔬菜和米饭，按需加半盒鸡胸肉条 | 少油少酱，饭量按饥饿程度调整 |\n| 麻辣烫 | 番茄或菌汤、鸭血、虾、瘦肉、鸡蛋、豆腐、蔬菜，配一份主食 | 油豆腐、千张、响铃和麻酱单独估，粉丝区分干重与熟重 |\n| 水饺晚餐 | 水饺 7–8 个、青菜、牛肉 100 g | 家里有火锅鸡也可以替换牛肉 |\n| 鸡胸晚餐 | 鸡胸肉 150 g、鸡蛋、青菜和土豆或米饭 | 避免只吃鸡胸和黄瓜后仍饿 |\n| 小锅晚餐 | 青菜、豆腐、牛肉或虾，配米饭或水饺 | 蘸料用生抽、醋、蒜和少量香油 |\n| 加餐 | 牛奶、坚果、水果、豆腐干、鸡胸肉条或关东煮 | 吃了才记，饮料、汤底、蘸料也按实际量记 |\n\n### 食物速查\n\n| 食物 | 单位 | 热量 kcal | 蛋白质 g | 依据或提示 |\n|---|---|---|---|---|\n| 山姆卤汁牛腱 | 100 g | 155 | 29.4 | 档案包装值，80 元/450 g |\n| 盒马原切牛嫩肉 | 100 g | 120 | 21 | 约 45.9 元/450 g |\n| 盒马鸡胸肉条 | 100 g | 107 | 22.6 | 与欧芹鸡小胸分开记录 |\n| 盒马五香牛肉 | 100 g | 187 | 21.2 | 按移交更新，64.9 元/500 g |\n| 盒马双拼鸡 | 100 g | 134 | 22.5 | 按包装可食量 |\n| 鸡腿 | 100 g | 150 | 18–20 | 粗估可食部，皮、油另核 |\n| 鸡蛋 | 100 g | 140 | 13 | 去壳重 |\n| 猪肝 | 100 g | 129 | 19 | 估值 |\n| 虾仁或巴沙鱼 | 100 g | 100 | 20 | 粗估，品种有差异 |\n| 豆腐干 | 100 g | 140 | 15–18 | 品牌有差异 |\n| 盒马有机脱脂奶 | 100 ml | 34 | 3.6 | 250 ml 约 9 g 蛋白质、钙 300 mg，热量由旧记录折算 |\n| 乳清蛋白粉 | 100 g | 400 | 75 | 备选，按包装核对 |\n| 熟米饭 | 100 g | 116 | 2.6 | 熟重 |\n| 土豆 | 100 g | 77 | 2 | 不含烹调油 |\n| 红薯粉丝 | 100 g | 340 | 0.2 | 干重 |\n| 油豆腐 | 100 g | 244 | 16 | 旧日志估值 |\n| 小番茄 | 100 g | 25 | 0.9 | 估值 |\n| 香蕉 | 100 g | 93 | 1.3 | 去皮重 |\n| 菠菜 | 100 g | 23 | 2.9 | 不含烹调油 |\n| 草莓 | 100 g | 32 | 0.7 | 估值 |\n| 柚子 | 100 g | 42 | 0.8 | 去皮重 |\n\n### 小煮锅和采购\n\n| 类别 | 12/17 的记录 | 使用提示 |\n|---|---|---|\n| 冷冻 | 欧芹鸡小胸 500 g 已煮熟分装冷冻，剔骨火锅鸡 400 g、酸菜五花肉 200 g 已用部分 | 数字是购入规格，余量待看冰箱 |\n| 主食与蔬菜 | 桑叶芽鲜肉饺、见手青笋丁饺各 330 g，速冻菜心、黄瓜、小番茄 | 12/12 已记一整包见手青水饺，另包余量待核 |\n| 饮品 | 脱脂奶 1 L 装、天然水、无糖生茶、含糖柠檬茶 850 ml | 可轮换舒化奶或豆浆，柠檬茶按实际饮用量记 |\n| 调味 | 香油、老干妈、味极鲜、蟹醋、加碘盐、食用油已下单 | 蒜待买，淀粉、料酒、糖按需 |\n| 拟补货 | 鸡蛋 30 个、土豆 3–4 个、菠菜、蘑菇、鸡腿、豆腐干，猪肝备选 | 土豆蛋花汤、菠菜豆腐汤、蘑菇鸡汤都能用小锅做 |\n| 其他备选 | 支撑型跑鞋预算 300–500 元，乳清蛋白粉预算 180 元 | 鞋先试穿，按舒适度决定。蛋白粉仅作备选。 |\n\n### 训练与恢复\n\n| 场景 | 安排 | 注意事项 |\n|---|---|---|\n| 居家核心 | 臀桥、椅子起坐、跪姿平板、死虫式、反向卷腹 | 选舒适的动作，记录次数、时长和费力感。避开跳跃及会引起疼痛的动作。 |\n| 髋膝练习 | 12/14 起尝试拉伸、贝壳式、侧卧屈膝抬腿、臀桥、扶稳站立等 | 12/13 自测双侧闭眼单腿站 30 秒，右侧晃动更明显，右鞋磨损较多。先保证安全，不凭自测判定病因或单侧加量。 |\n| 复查 | 计划 2027/01/11 前后回看走路、上下楼、稳定性和疼痛 | 持续不适可咨询康复科或运动医学科。是否拍片由临床评估决定。明显肿痛或不能负重应及时就医。 |\n| 睡眠与压力 | 近期约 6 小时，入睡时间从凌晨逐渐提前至 23 点左右 | 手环记录时长另填。忙或压力大时优先休息，不靠加步或少吃补偿。 |\n| 口腔 | 11/20 起提到舌根起泡。舌尖已好转，嘴角干裂仍需跟踪 | 若同一处病变至今未愈、位于咽后附近或反复加重，尽快就诊口腔科。未确诊缺乏维生素。 |\n| 其他 | 曾记录胀气改善、偶发便秘，关注脸颈和腰围变化 | B 族、维 C、西瓜霜及润唇膏为自报使用史，规格与剂量待核，按说明或咨询医生、药师。 |\n\n### 历程\n\n| 日期 | 事件 |\n|---|---|\n| 11/10–11/16 | 85.0 kg 起步，首日蛋白质约 88 g。11/14 记录 157 g，开始留意外卖用油。 |\n| 11/17–11/26 | 首次记 82.8 kg，开始校准体脂秤。压力和晚睡影响作息，11/26 手环静息心率记为 62。 |\n| 11/27–12/02 | 记录 81.9 kg，内脏脂肪等级降至 10，确立步行配合每周三次核心的安排。 |\n| 12/03–12/06 | 试用称重快餐和麻辣烫搭配。周日晨称 81.3 kg，腰围 98–99 cm。 |\n| 12/07–12/11 | 完成三次核心。复核牛肉两天共 250 g。12/11 日常步数 20000，决定改为周六称重。 |\n| 12/12–12/13 | 晨称 79.6 kg，累计减少 10.8 斤。随后观察右侧稳定性与鞋底磨损。 |\n| 12/14–12/17 | 启动髋膝练习，步行回到 12000–13000 步，尝试用小煮锅安排热晚餐。 |\n\n## 记录规则\n\n1. 日常维护以本文件为准。新记录在「每日汇总」和「逐餐记录」末尾分别追加，体测写入「周测」，手环详情可填「手环训练」。同一天的汇总只保留一行。日期用 YYYY-MM-DD，数字不加单位，范围用 1230–1270，约数用 ~，缺失填 —。\n2. 每日状态用「部分」「估算」「待核」「未记」。只有「估算」「待核」参与饮食日均，区间两端分别求平均，注明待核天数。原始日估值与分餐相加可能受四舍五入、分量更新和来源差异影响。没有完整记录的日子不填零。\n3. 先核对截图、时间、包装和可食部。称重快餐先扣固定收费，再倒推总重。总重减已知食材后还要考虑骨头、汤汁和配菜。日常步数按手环总步数减已计入的训练步数，不重复扣除。手环热量只供参考。\n4. 周末可只记录称重和想吃的一餐。工作压力大时先关心状态，少催促。吃多一餐后恢复平常安排，不靠节食补偿。\n5. 修改后在同目录执行 `python3 同步减脂档案.py`，更新顶部摘要和离线网页。表名、表头、列序保持不变。网页可复制交接摘要或导出表格，不会自行写入本地文件。\n6. 本次依据 2026-12-17 移交版与原日志合并。旧提速计划和滚动预测已归档，不再将每日缺口换算为实际脂肪克数，不按固定比例判断减重成分。原始 HTML 和日志保存在 [备份目录](备份/减脂档案_20261217/)。\n\n### 参考资料\n\n- 家用秤的体成分估值有误差，饮水也可能影响读数。[智能秤与 DEXA 对照研究](https://mhealth.jmir.org/2021/4/e22487/) · [饮水与生物电阻抗研究](https://pubmed.ncbi.nlm.nih.gov/37335581/)\n- 关于渐进减重与休息，参见 [CDC 体重管理](https://www.cdc.gov/healthy-weight-growth/losing-weight/) 和 [CDC 睡眠建议](https://www.cdc.gov/sleep/about/)。\n- 如有持续症状，可参考 [NHS 口腔溃疡就诊提示](https://www.nhs.uk/conditions/mouth-ulcers/) 和 [NHS 膝痛就诊提示](https://www.nhs.uk/symptoms/knee-pain/)。\n","summary":["截至 2026-12-18 周五 · 第 39 天 · 下次称重 2026-12-19 周六","最近周测 2026-12-12，79.6 kg（159.2 斤），较起点 85.0 kg 减少 5.4 kg。BMI 28.2，体脂率 25.4%，骨骼肌 31.0 kg。","个人计划为每周减 0.3–0.6 kg，每天 1700–1800 kcal，蛋白质 ≥120 g，工作日约 12000 步，核心训练每周 3 次。","本周有 4 天饮食估算，其中 1 天待核。日均 1446–1668 kcal，蛋白质 108–126 g。已记核心 2 次、髋膝练习 3 天。","早餐未吃。昨晚 23:04 入睡、6:00 醒，约 6.9 h。早餐未吃，午晚餐待记。"],"asOf":"2026-12-18","day":39,"saturday":"2026-12-19","stats":{"kcal":"1446–1668","protein":"108–126","count":4,"pending":1,"core":2,"rehab":3,"steps":12250,"stepDays":4},"height":168.0}</script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const D=JSON.parse($('#archive').textContent);
+const paths={
+ copy:'M8 9q0-1 1-1h10q2 0 2 2v9q0 2-2 2H10q-2 0-2-2z M15 5V4q0-1-1-1H5q-2 0-2 2v9q0 2 2 2',
+ download:'M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4',
+ book:'M5 20V5q0-2 2-2h12v18H7a2 2 0 0 1 0-4h12 M9 8h6',
+ table:'M3 4h18v16H3z M3 10h18M3 15h18M10 10v10',
+ print:'M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6z M17 11h1',
+ lock:'M5 10h14v11H5z M8 10V7a4 4 0 1 1 8 0v3M12 14v3',
+ close:'M6 6l12 12M18 6 6 18',right:'m9 5 7 7-7 7',upRight:'M6 18 18 6M6 6h12v12',
+ date:'M4 5h16v16H4z M8 3v4m8-4v4M4 10h16m-12 5h2m4 0h2',
+ leaf:'M4 20 15 9M6 18C-1 7 14 6 20 3c1 12-4 19-14 15Z',
+ flag:'M5 21V4q4-3 8-1t7 0v11q-3 2-7 0t-8 1',
+ fat:'M12 2C9 7 5 10 5 14a7 7 0 1 0 14 0c0-4-4-7-7-12Z M8.5 14q0 3 3 3.5',
+ muscle:'m3 11 8-8m2 18 8-8M3 7l4-4m10 18 4-4M7 7l10 10M5 9l10 10M9 5l10 10',
+ mass:'M12 3a9 9 0 1 0 9 9h-9zM15 2.5V9h6.5A8.8 8.8 0 0 0 15 2.5Z',
+ bmi:'M6 3h12q3 0 3 3v12q0 3-3 3H6q-3 0-3-3V6q0-3 3-3Z M7 8q5-4 10 0l-2 4H9zM12 12l1-3',
+ down:'M12 3v17m-6-6 6 6 6-6',up:'M12 21V4m-6 6 6-6 6 6',minus:'M5 12h14'
+};
+const icon=n=>`<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[n]}"/></svg>`;
+$$('[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon));
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+const headings={}, rows={};
+for(const chunk of D.md.split('\n### ').slice(1)){
+  const [name,...lines]=chunk.split('\n');
+  const cells=lines.filter(l=>l.startsWith('|')).map(line=>line.slice(1,-1).split('|').map(v=>v.trim()));
+  if(cells.length){headings[name]=cells[0];rows[name]=cells.slice(2)}
+}
+const measures=rows.周测, days=rows.每日汇总, meals=rows.逐餐记录, last=measures[measures.length-1];
+const targets=Object.fromEntries(rows.当前计划.map(([key,value])=>[key,value]));
+const asOf=D.asOf, stats=D.stats, num=s=>Number(String(s).replace('~',''));
+const shift=(day,n)=>new Date(Date.parse(day)+n*86400000).toISOString().slice(0,10);
+const dow=s=>(new Date(s).getUTCDay()+6)%7, weekday=d=>'周'+'一二三四五六日'[dow(d)];
+const short=d=>d.slice(5).replace('-','/'), pretty=d=>`${d.slice(0,4)} 年 ${+d.slice(5,7)} 月 ${+d.slice(-2)} 日`;
+const monday=shift(asOf,-dow(asOf)), comma=n=>Number(n).toLocaleString('en-US');
+const bmi=r=>+(num(r[1])/Math.pow(D.height/100,2)).toFixed(1);
+const dims=[
+  ['体重','kg',1,'bmi','var(--chart)'],['体脂率','%',2,'fat','var(--orange)'],
+  ['骨骼肌','kg',5,'muscle','var(--purple)'],['脂肪量','kg',3,'mass','var(--blue)'],
+  ['BMI','',0,'bmi','var(--chart)']
+];
+function series(i){
+  const k=dims[i][2];
+  return measures.filter(r=>!k||r[k]!=='—').map(r=>({date:r[0],y:k?num(r[k]):bmi(r),approx:k&&r[k].startsWith('~')?'约 ':''}));
+}
+function delta(i){
+  const s=series(i);
+  if(!s.length)return {};
+  const end=s[s.length-1], diff=+(end.y-s[0].y).toFixed(1);
+  return {end,diff,unit:i===1?'个百分点':dims[i][1],approx:s[0].approx};
+}
+const pill=(label,tone='')=>`<span class="pill ${tone}">${esc(label)}</span>`;
+const status=r=>pill(r[1]==='部分'?(r[0]===asOf?'记录中':'部分'):r[1],r[1]==='待核'?'amber':r[1]==='估算'?'':'grey');
+const link=(label,hash)=>`<a class="link" href="#${hash}">${label}${icon('right')}</a>`;
+function title(label,sub=''){
+  return `<div class="between title"><div class="flex"><h1>${label}</h1>${sub}</div>
+  <div class="flex meta">${icon('date')}${pretty(asOf)} ${weekday(asOf)}<span class="divider"></span><b>第 ${D.day} 天</b></div></div>`;
+}
+const section=(heading,side='')=>`<div class="between sectionhead"><h2>${heading}</h2>${side}</div>`;
+function table(header,body,kind='stacked'){
+  return `<div class="scroll"><table class="${kind}"><thead><tr>${header.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
+  <tbody>${body.map(r=>'<tr>'+r.map((v,i)=>`<td data-label="${esc(header[i])}">${esc(v)}</td>`).join('')+'</tr>').join('')}</tbody></table></div>`;
+}
+const tableFor=(name,kind)=>table(headings[name],rows[name],kind);
+function list(name){
+  return '<div class="rowlist">'+rows[name].map(([name,main,desc])=>`<div><h3>${esc(name)}</h3><p>${esc(main)}</p>${desc?`<p class="muted">${esc(desc)}</p>`:''}</div>`).join('')+'</div>';
+}
+const card=(name,content,side='')=>`<section class="card tableCard">${section(name,side)}${content}</section>`;
+function rail(percent,color){
+  return `<div aria-hidden="true" class="rail"><i style="--tone:${color};--pct:${Math.min(100,Math.max(0,percent))}%"></i></div>`;
+}
+// An original layered ridge illustration. A fixed seed keeps the forest identical on every visit.
+function landscape(){
+  let seed=45;
+  const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+  function ridge(points,col,rough,trees=0){
+    let line='',forest='';
+    for(let i=1;i<points.length;i++){
+      const [x0,y0]=points[i-1],[x1,y1]=points[i];
+      for(let x=x0;x<x1;x+=2){
+        const y=y0+(x-x0)/(x1-x0)*(y1-y0)+rough*(rand()-.5);
+        line+=`L${x} ${y.toFixed(1)}`;
+        if(trees&&rand()<.87){
+          const h=trees*(.25+.75*rand());
+          forest+=`<use href="#fir" transform="translate(${x} ${(y+3).toFixed(1)}) scale(${(h/100).toFixed(2)})"/>`;
+        }
+      }
+    }
+    return `<g fill="${col}"><path d="M-4 360${line}L404 360Z"/>${forest}</g>`;
+  }
+  return `<svg class="art" viewBox="0 0 400 350" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#e4efe5"/><stop offset=".39" stop-color="#f2f2df"/><stop offset=".68" stop-color="#ffe6be"/><stop offset="1" stop-color="#89b5a0"/></linearGradient>
+      <linearGradient id="near" x2="0" y2="1"><stop stop-color="#205d52"/><stop offset="1" stop-color="#103f37"/></linearGradient>
+      <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/></filter>
+      <path id="fir" d="M-2 0V-12H-19L-8-31L-16-28L-6-47L-12-44L-4-65L-8-62L0-100L8-63L5-65L13-44L7-48L16-27L9-31L20-12H2V0Z"/>
+    </defs><path fill="url(#sky)" d="M0 0H400V350H0Z"/>
+    <circle cx="299" cy="194" r="33" fill="#fac475"/><circle cx="299" cy="194" r="42" fill="#ffcf87" opacity=".17"/>
+    <path fill="#fffae6" opacity=".8" d="M258 187q34-10 83-4l31 2-42 1-13 2Zm-169 4q48-12 115 0zM315 199q43-9 89 0Z"/>
+    <path d="M190 174q4-1 7 3 3-5 9-5m9-10q3 0 5 3 3-4 7-4m-4 22q3 0 5 2 2-3 6-3" fill="none" stroke="#497466" stroke-width="1.3" stroke-linecap="round"/>
+    ${ridge([[-4,188],[40,200],[85,188],[102,190],[128,181],[165,208],[202,215],[241,200],[257,203],[282,214],[307,220],[352,191],[378,195],[404,182]],'#b8ceba',3)}
+    ${ridge([[-4,171],[20,180],[64,199],[88,202],[138,230],[184,214],[193,216],[207,208],[250,229],[278,235],[330,219],[406,190]],'#8eb5a4',3)}
+    ${ridge([[-4,201],[54,216],[102,214],[140,231],[170,243],[230,252],[264,242],[292,225],[319,222],[357,195],[404,185]],'#669b8c',2,7)}
+    <path d="M0 243Q98 246 204 250L298 251 306 299 10 301Z" fill="#d6ddbb"/>
+    <path d="M190 254h45l-12 2h-25m18 7h56l-20 2h-36m-23 7h45" fill="#fff6d6"/>
+    ${ridge([[-4,180],[26,211],[69,225],[101,231],[157,255],[214,262],[232,269],[406,299]],'#448272',2,15)}
+    ${ridge([[-4,260],[64,270],[106,285],[156,287],[219,276],[271,262],[300,244],[339,235],[378,221],[404,196]],'#2b6c61',2,19)}
+    ${ridge([[-4,212],[46,244],[95,261],[144,276],[186,286],[236,294],[287,275],[320,269],[365,249],[404,228]],'#20574d',2,24)}
+    <g fill="#184c42"><use href="#fir" transform="translate(19 275) scale(.86)"/><use href="#fir" transform="translate(41 273) scale(.61)"/><use href="#fir" transform="translate(362 279) scale(.65)"/><use href="#fir" transform="translate(385 281) scale(.9)"/></g>
+    <path d="M0 234Q90 300 166 287T270 281Q340 280 400 236V350H0Z" fill="url(#near)"/>
+    <g transform="translate(143 287) rotate(-3)"><path d="M-2 0 2-12l4 5L9-1M2-12 4-20l5 5 4-1m-1-2 2 17" fill="none" stroke="#132f2b" stroke-width="2.3" stroke-linecap="round"/><path d="m0-22 6 1 1 11h-8Z" fill="#fd9d41"/><rect x="-5" y="-22" width="6" height="11" rx="2" fill="#b95022"/><circle cx="4" cy="-24" r="3.4" fill="#203e34"/><path d="M1-25q2-5 7 0h2" stroke="#f9ae47" fill="#f9ae47"/></g>
+    <path d="M0 0H400V350H0Z" filter="url(#grain)" opacity=".08" style="mix-blend-mode:multiply"/>
+  </svg>`;
+}
+function goal(){
+  const [date,range]=rows.阶段目标.slice(3).find(r=>num(r[1].split('–').pop())<num(last[1]))||rows.阶段目标.at(-1), upper=num(range.split('–').pop()), start=num(measures[0][1]), current=num(last[1]);
+  return `<section class="card goal">${landscape()}<div class="between"><h2 class="flex">${icon('flag')}阶段目标</h2><button class="link" id="goals">全部目标 ${icon('upRight')}</button></div>
+    <div class="goalNum">${esc(range)}<span>kg</span><small>${esc(date)}</small></div>
+    ${rail((start-current)/(start-upper)*100,'#1b725a')}
+    <div class="between meta"><span>起点 ${start.toFixed(1)} kg</span><span>${current>upper?`距 ${upper} kg 还差 <b>${(current-upper).toFixed(1)} kg</b>`:'已达到阶段上沿'}</span></div>
+    <div class="between goalFoot"><span class="flex">${icon('date')}下次称重</span><b>${short(D.saturday)} · 周六</b></div></section>`;
+}
+
+function coord(s,w,h,xPad,yPad,low,high){
+  const x0=Date.parse(s[0].date),dx=Date.parse(s[s.length-1].date)-x0;
+  return s.map(({date,y})=>[xPad+(w-2*xPad)*(dx?(Date.parse(date)-x0)/dx:.5),yPad+(h-2*yPad)*(1-(y-low)/(high-low||1))]);
+}
+function spark(i){
+  const s=series(i),ys=s.map(p=>p.y),pts=coord(s,104,48,3,7,Math.min(...ys),Math.max(...ys));
+  const line='M'+pts.join(' L'),[x,y]=pts.at(-1);
+  return `<svg class="spark" aria-hidden="true" viewBox="0 0 104 48" preserveAspectRatio="none" style="color:var(--tone)"><defs><linearGradient id="sf${i}" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".18"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path d="${line}V47H3Z" fill="url(#sf${i})"/><path d="${line}" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" vector-effect="non-scaling-stroke"/><circle cx="${x}" cy="${y}" r="3" fill="currentColor"/></svg>`;
+}
+function metrics(){
+  return '<div class="metrics">'+[1,2,3,4].map(i=>{
+    const [name,u,,symbol,color]=dims[i],{end,diff,unit,approx}=delta(i);
+    if(!end)return '';
+    return `<button class="metric card" style="--tone:${color}" data-metric="${i}" aria-label="查看${name}趋势，${short(end.date)} 记录 ${end.y.toFixed(1)} ${u}">
+    <span class="flex"><span class="symbol">${icon(symbol)}</span>${name}</span>
+    <strong>${end.y.toFixed(1)}<span>${u}</span></strong>${spark(i)}
+    <small>较起点<b>${approx}${diff>0?'+':''}${diff.toFixed(1)} ${unit}</b></small></button>`;
+  }).join('')+'</div>';
+}
+let metric=0;
+function chartBox(){
+  return `<section class="card chartCard" id="trend"><div class="between chartTop"><h2 class="legendTitle" id="legend"></h2>
+    <div class="seg" aria-label="选择趋势指标">${[0,1,2].map(i=>`<button data-metric="${i}">${dims[i][0]}</button>`).join('')}</div></div>
+    <div class="flex kpi" id="kpi" aria-live="polite"></div><div class="chart" id="chart"></div></section>`;
+}
+function drawChart(){
+  const i=metric, [name,u,,,color]=dims[i],s=series(i),{end,diff,unit,approx}=delta(i);
+  const root=$('#chart');
+  if(!root)return;
+  if(!end){root.textContent='暂无该项读数';$('#legend').textContent=name;$('#kpi').textContent='—';return}
+  $$('[data-metric]').forEach(el=>el.setAttribute('aria-pressed',Number(el.dataset.metric)===i));
+  $('#legend').innerHTML=`最新${i===4?' ':''}${name} <span class="muted">${short(end.date)} ${i>0&&i<4?'估算':'记录'}</span>`;
+  $('#kpi').innerHTML=`<span class="bigNum">${end.y.toFixed(1)}<span>${u}</span></span><span class="pill">${icon(diff===0?'minus':diff<0?'down':'up')}${approx}${Math.abs(diff).toFixed(1)} ${unit}</span><span class="muted">较起点</span>`;
+  const w=root.clientWidth,h=root.clientHeight;
+  if(!w)return;
+  const vals=s.map(p=>p.y), vmin=Math.min(...vals), vmax=Math.max(...vals);
+  const tick=[.1,.2,.25,.5,1,1.5,2,3,4,5,10,20,50,100].find(x=>x>=(vmax-vmin)/4.02)||200;
+  const lo=Math.floor((vmin-.001)/tick)*tick, hi=Math.ceil((vmax+.001)/tick)*tick;
+  const x0=w<410?41:52, x1=w-26, y0=16, y1=h-34;
+  const pts=coord(s,x1-x0,y1-y0,0,0,lo,hi).map(([x,y])=>[x+x0,y+y0]);
+  const path='M'+pts.join(' L');
+  let grid='',circles='',hits='',lastX=-100;
+  for(let val=lo;val<=hi+1e-6;val+=tick){
+    const y=y1-(val-lo)/(hi-lo)*(y1-y0);
+    grid+=`<path d="M${x0-7} ${y}H${x1+8}" stroke="var(--line)" stroke-dasharray="4 5"/><text x="0" y="${y+4}">${+val.toFixed(2)}</text>`;
+  }
+  pts.forEach(([x,y],k)=>{
+    const point=s[k],endPoint=k===s.length-1;
+    if(endPoint||(x-lastX>42&&x1-x>42)){
+      grid+=`<text text-anchor="middle" x="${x}" y="${h-7}">${short(point.date)}</text>`;
+      lastX=x;
+    }
+    if(endPoint)circles+=`<circle cx="${x}" cy="${y}" r="12" fill="currentColor" opacity=".13"/>`;
+    circles+=`<circle cx="${x}" cy="${y}" r="${endPoint?6:4.5}" fill="${endPoint?'currentColor':'var(--paper)'}" stroke="${endPoint?'var(--paper)':'currentColor'}" stroke-width="2.4"/>`;
+    if(endPoint||(!k&&s.length>1)){
+      const yLabel=y-y0<19?y+24:y-16;
+      circles+=`<text class="tag" text-anchor="${!k&&w<415?'start':'middle'}" x="${x}" y="${yLabel}">${point.y.toFixed(1)}</text>`;
+    }
+    hits+=`<button class="dot" style="left:${x}px;top:${y}px" data-point="${k}" aria-label="${point.date} ${name} ${point.approx}${point.y.toFixed(1)} ${u}，查看该次测量"></button>`;
+  });
+  root.innerHTML=`<svg width="${w}" height="${h}" style="color:${color}" aria-hidden="true"><defs><linearGradient id="shade" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".2"/><stop offset="1" stop-color="currentColor" stop-opacity=".012"/></linearGradient></defs>${grid}
+    <path d="${path}V${y1}H${pts[0][0]}Z" fill="url(#shade)"/><path d="${path}" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>${circles}</svg>${hits}<div class="tip" hidden></div>`;
+  const tip=root.querySelector('.tip');
+  root.querySelectorAll('.dot').forEach((button,k)=>{
+    const p=s[k],[x,y]=pts[k];
+    button.onmouseenter=button.onfocus=()=>{
+      tip.textContent=`${short(p.date)} · ${p.approx}${p.y.toFixed(1)} ${u}`;
+      tip.style.left=Math.max(76,Math.min(x,w-76))+'px';
+      tip.style.top=(y-14)+'px';tip.hidden=false;
+    };
+    button.onmouseleave=button.onblur=()=>tip.hidden=true;
+    button.onclick=()=>{
+      const record=measures.find(r=>r[0]===p.date);
+      modal(p.date+' · '+weekday(p.date),table(['测量项目','记录值'],[...record.slice(1).map((v,j)=>[headings.周测[j+1],v]),['BMI',bmi(record).toFixed(1)]],'measure'));
+    };
+  });
+}
+function week(){
+  let result=`<div class="between sectionhead"><div class="flex"><h2>本周记录</h2><small>${short(monday)} – ${short(shift(monday,6))}</small></div>${link('全部记录','diary')}</div>
+    <div class="weekrow head"><span>日期</span><span>热量 kcal</span><span>蛋白质 g</span><span>步数</span><span>核心</span><span>状态</span><span></span></div>`;
+  for(let j=0;j<7;j++){
+    const d=shift(monday,j),r=days.find(day=>day[0]===d);
+    const plan=j===5?'晨称':j===6?'休息':j%2===0?'核心':'步行';
+    const state=r?status(r):d>asOf?pill(plan+'日','grey'):pill('未记','grey');
+    const narrow=!r||r[1]!=='估算'?`<span class="narrow">${state}</span>`:'';
+    result+=`<button class="weekrow ${d===asOf?'current':''}" data-day="${d}" aria-label="${d} ${r?'查看记录':'查看计划'}">
+      <span>${short(d)}<small>${weekday(d)}</small>${narrow}</span>
+      <span>${r?esc(r[2]):'—'}</span><span>${r?esc(r[3]):'—'}</span><span>${r&&r[4]!=='—'?comma(r[4]):'—'}</span>
+      <span>${r?esc(r[5]):'—'}</span><span>${state}</span>${icon('right')}</button>`;
+  }
+  return `<section class="card">${result}</section>`;
+}
+const numeric=v=>+(String(v).replaceAll(',','').match(/\d+/)?.[0]||0);
+function review(){
+  function track(name,actual,unit,plan,color){
+    const pct=numeric(actual)/numeric(plan)*100;
+    return `<div class="track"><div class="between"><span>${name}</span><span><b>${esc(actual)}</b> ${unit} <small> / ${esc(plan)}</small></span></div>${rail(pct,color)}</div>`;
+  }
+  const intro=`饮食日均按 ${stats.count} 天估算，其中 ${stats.pending} 天待核。步数按 ${stats.stepDays} 天计算。区间用下限绘制进度条。`;
+  return card('本周小结',
+    track('日均热量',stats.kcal,'',targets.热量,'var(--orange)')+
+    track('日均蛋白质',stats.protein,'',targets.蛋白质,'var(--purple)')+
+    track('日均步数',stats.steps===null?'暂无':comma(stats.steps),'',comma(numeric(targets.步行))+' 步','var(--blue)')+
+    track('核心训练',stats.core,'次',numeric(targets.核心)+' 次','var(--chart)')+
+    track('髋膝练习',stats.rehab,'天','5 个工作日','var(--chart)')+
+    `<div class="note">${intro}<br><b>${stats.count&&numeric(stats.kcal)<numeric(targets.热量)?'晚餐可以补一份主食，配肉和青菜。':'按日常计划进餐，留意休息和膝盖感受。'}</b></div>`,
+    `<button class="link" id="audit">核对说明 ${icon('upRight')}</button>`);
+}
+function overview(){
+  return title('进度总览',`<span class="pill">${icon('leaf')}减速保肌期</span>`)+
+    `<div class="stack"><div class="grid hero">${chartBox()}${goal()}</div>${metrics()}<div class="grid">${week()}${review()}</div></div>`;
+}
+
+function dayBody(d){
+  const r=days.find(row=>row[0]===d), j=dow(d);
+  const plan=j===5?'晨起如厕后、早餐前称重一次。周末自由安排饮食和活动。':j===6?'周日休息，步数随意。':`步行以膝盖舒适为先，${esc(targets.步行)}。${j%2===0?'计划做约 15 分钟核心。':'核心休息。'}髋膝练习量力而行。`;
+  if(!r)return `<div class="note">${d>asOf?'计划安排':'无当天记录，常规安排供参考'}<br>${plan}</div>`;
+  const items=meals.filter(m=>m[0]===d);
+  const info=[['热量',r[2],' kcal'],['蛋白质',r[3],' g'],['步数',r[4],''],['核心',r[5],''],['髋膝',r[6],''],['入睡',r[7],''],['睡眠',r[8],' h']];
+  const trained=rows.手环训练.filter(t=>t[0]===d);
+  const audit=rows.核对说明.find(a=>a[0]===short(d)&&d.startsWith('2026'));
+  return `<div class="dayBody">
+    <div class="dayStats">${status(r)}${info.map(([k,v,u])=>`<span class="muted">${k}<b>${v==='—'?'—':esc(v)+u}</b></span>`).join('')}</div>
+    ${items.map(([,kind,food,kcal,prot])=>`<div class="meal"><b>${esc(kind)}</b><span>${esc(food)}</span><small>${kcal==='—'?'分量或估值待补':esc(kcal)+' kcal · '+esc(prot)+' g 蛋白质'}</small></div>`).join('')}
+    ${trained.map(([,type,duration,avg,max,cals])=>`<div class="meal"><b>运动</b><span>${esc(type)} ${esc(duration)}${avg==='—'?'':` · 平均心率 ${esc(avg)}，峰值 ${esc(max)}`}</span><small>${cals==='—'?'':esc(cals)+' kcal'}</small></div>`).join('')}
+    <div class="note">${esc(r[9])}${audit?'<br><b>核对说明</b>　'+esc(audit[1])+' '+esc(audit[2]):''}</div>
+    ${d===asOf&&r[1]==='部分'?`<h3>当日计划</h3><p class="muted">${plan}</p>`:''}</div>`;
+}
+function diary(){
+  return title('每日记录',pill(days.length+' 天有条目'))+
+  `<div class="stack"><div class="filters"><input id="query" type="search" aria-label="搜索日期、食物或备注" placeholder="搜索日期、食物或备注，如 12/15、鸡腿">
+  <select aria-label="筛选记录" id="filter"><option>全部记录</option><option>本周</option><option>核心训练</option><option>待核</option><option>部分</option></select>
+  <button class="btn" id="expand">全部展开</button></div><div class="between muted"><span id="matches"></span><button class="link" id="audit">查看核对说明 ${icon('upRight')}</button></div>
+  <div class="stack" id="results"></div></div>`;
+}
+function searchDays(){
+  const q=$('#query').value.trim().toLowerCase(),f=$('#filter').value;
+  const match=days.filter(r=>{
+    const text=[...r,short(r[0]),short(r[0]).replace('/0','/'),weekday(r[0]),...meals.filter(m=>m[0]===r[0]).flat()].join(' ').toLowerCase();
+    return text.includes(q)&&(f==='全部记录'||(f==='本周'&&r[0]>=monday)||(f==='核心训练'&&r[5].includes(':'))||r[1]===f);
+  }).reverse();
+  $('#matches').textContent=`共 ${match.length} 条 · 热量与蛋白质均为估算`;
+  $('#results').innerHTML=match.map((r,i)=>`<details class="card dayCard" ${i===0||q?'open':''}>
+    <summary><div class="flex"><h3>${r[0]} ${weekday(r[0])}</h3>${status(r)}</div>
+    <div>${r[2]==='—'?'暂无合计':esc(r[2])+' kcal'}<br><small>${r[3]==='—'?'':esc(r[3])+' g 蛋白质'}</small></div>${icon('right')}</summary>${dayBody(r[0])}</details>`).join('')||
+    '<div class="card">没有匹配记录。可更换关键词或选择全部记录。</div>';
+  $('#expand').disabled=!match.length;
+  const toggleLabel=()=>$('#expand').textContent=$$('.dayCard:not([open])').length?'全部展开':'全部收起';
+  $$('.dayCard').forEach(el=>el.ontoggle=toggleLabel);
+  toggleLabel();
+}
+function bodyPage(){
+  const waist=measures.filter(r=>r[8]!=='—').at(-1);
+  const goalList=tableFor('阶段目标');
+  const notes=D.md.split('### 周测\n')[1].split('\n## ')[0].split('\n- ').slice(1).map(s=>`<div>${esc(s.trim())}</div>`).join('');
+  return title('身体数据',pill(measures.length+' 次记录 · 含起点'))+`<div class="stack">
+  <div class="grid hero">${chartBox()}${goal()}</div>${metrics()}
+  ${card('周测明细',table([...headings.周测,'BMI'],measures.map(r=>[...r,bmi(r).toFixed(1)]).reverse(),'measure')+
+  `<div class="note">~ 为约数，— 为未记录。BMI 按 ${D.height} cm 重算。体成分为秤的估值，结合腰围、力量表现及多周趋势解读。</div>`,
+  waist?`<small>腰围 ${esc(waist[8])} cm · ${short(waist[0])}</small>`:'')}
+  ${card('阶段目标',goalList,'<small>个人目标，可调整</small>')}
+  <div class="pair">${card('记录核对','<div class="rowlist">'+notes+'</div>'+references('body'))}${card('历程',list('历程'))}</div>
+  ${card('手环训练',tableFor('手环训练','measure'),'<small>热量按手环显示</small>')}</div>`;
+}
+function references(type){
+  const links=[...D.md.split('### 参考资料')[1].matchAll(/\[([^\]]+)\]\((https:\/\/[^)]+)\)/g)];
+  return '<div class="refs muted">'+(type==='body'?links.slice(0,2):links.slice(2)).map(m=>`<a target="_blank" rel="noreferrer" href="${esc(m[2])}">${esc(m[1])} ↗</a>`).join('')+'</div>';
+}
+function plan(){
+  return title('饮食与训练',pill('每周六晨称'))+`<div class="stack">
+  ${card('个人计划',tableFor('当前计划')+`<div class="note">${esc(D.md.split('\n').find(line=>line.startsWith('以上为'))||'')}</div>`)}
+  ${card('食物换算',`<div class="calc">
+    <label>选择食物<select id="foods">${rows.食物速查.map(([name],n)=>`<option value="${n}">${esc(name)}</option>`).join('')}</select></label>
+    <label><span id="unit">分量（g）</span><input id="grams" type="number" min="0" max="10000" step="any" value="100" inputmode="decimal"></label><output id="estimate"></output></div>
+    <p class="muted" id="gramsNote"></p>
+    <details><summary>查看全部 ${rows.食物速查.length} 种食物的参考值</summary>${tableFor('食物速查')}</details>`,'<small>按个人档案估算</small>')}
+  <div class="pair">${card('饮食搭配',list('饮食搭配'))}${card('训练与恢复',list('训练与恢复')+references('health'))}</div>
+  ${card('小煮锅和采购',tableFor('小煮锅和采购'),'<small>采购规格，非实时库存</small>')}</div>`;
+}
+function calculate(){
+  const food=rows.食物速查[+$('#foods').value],amount=$('#grams').valueAsNumber,unit=food[1].split(' ')[1];
+  $('#unit').textContent=`分量（${unit}）`;
+  $('#gramsNote').textContent=`每 ${food[1]} 约 ${food[2]} kcal，蛋白质 ${food[3]} g。${food[4]}。`;
+  const scale=value=>value.split('–').map(v=>+(+v*amount/100).toFixed(1)).join('–');
+  $('#estimate').textContent=Number.isFinite(amount)&&amount>=0&&amount<=10000?`约 ${scale(food[2])} kcal · 蛋白质 ${scale(food[3])} g`:'请输入 0 到 10000 的分量';
+}
+function modal(name,content){
+  $('#modalTitle').textContent=name;
+  $('#details').innerHTML=content;
+  $('#dialog').showModal();$('#dialog').scrollTop=0;
+}
+$('#close').onclick=()=>$('#dialog').close();
+$('#dialog').onclick=e=>{
+  const r=e.currentTarget.getBoundingClientRect();
+  if(e.target===e.currentTarget&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))e.currentTarget.close();
+};
+let timer;
+function toast(message){
+  clearTimeout(timer);$('#toast').textContent=message;$('#toast').hidden=false;
+  timer=setTimeout(()=>$('#toast').hidden=true,2800);
+}
+$('#copy').onclick=async()=>{
+  const txt=['个人减脂记录',D.md.split('## 目前怎么安排\n')[1]?.trim().split('\n')[0],...D.summary,
+    ...days.filter(r=>r[0]>=monday&&r[1]==='待核').map(r=>short(r[0])+' 待核。'+r[9]),'以周六晨称和手环记录为准。饮食为估算，缺失不填零，膝盖不适优先休息。'].filter(Boolean).join('\n');
+  try{await navigator.clipboard.writeText(txt);toast('已复制交接摘要')}
+  catch{modal('交接摘要','<textarea rows="11" readonly aria-label="交接摘要"></textarea><p class="muted">浏览器未允许自动复制，可选中文字后复制。</p>');$('textarea').value=txt;$('textarea').select()}
+};
+function toggleMenu(open){$('#menu').hidden=!open;$('#export').setAttribute('aria-expanded',String(open))}
+$('#export').onclick=()=>toggleMenu($('#menu').hidden);
+document.addEventListener('click',e=>{if(!e.target.closest('#export'))toggleMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#menu').hidden){toggleMenu(false);$('#export').focus()}});
+document.addEventListener('focusin',e=>{if(!e.target.closest('.actions'))toggleMenu(false)});
+function download(file){
+  if(file==='print'){window.print();return}
+  const md=file==='md';
+  const csv=v=>'"'+(/^[=+\-@\t\r]/.test(v)?"'":"")+v.replaceAll('"','""')+'"';
+  const data=md?D.md:'\ufeff'+[headings[file],...rows[file]].map(r=>r.map(csv).join(',')).join('\r\n');
+  const href=URL.createObjectURL(new Blob([data],{type:md?'text/markdown;charset=utf-8':'text/csv;charset=utf-8'}));
+  const a=document.createElement('a');a.href=href;a.download=`${md?'减脂日志':file}_${asOf}.${md?'md':'csv'}`;a.click();
+  setTimeout(()=>URL.revokeObjectURL(href),30000);
+}
+$$('[data-file]').forEach(b=>b.onclick=()=>{toggleMenu(false);download(b.dataset.file)});
+$('#main').onclick=e=>{
+  const el=e.target.closest('button');if(!el)return;
+  if(el.dataset.metric!==undefined){
+    metric=+el.dataset.metric;drawChart();
+    if(el.classList.contains('metric')&&$('#trend').getBoundingClientRect().top<100)$('#trend').scrollIntoView({block:'center'});
+  }
+  if(el.dataset.day)modal(el.dataset.day+' · '+weekday(el.dataset.day),dayBody(el.dataset.day));
+  if(el.id==='goals')modal('全部阶段目标',tableFor('阶段目标')+'<p class="note">进度按起点到阶段目标区间上沿的距离计算。时间和体重为个人参考，按实际恢复情况调整。</p>');
+  if(el.id==='audit')modal('估算核对说明',list('核对说明'));
+  if(el.id==='expand'){
+    const open=Boolean($('.dayCard:not([open])'));
+    $$('.dayCard').forEach(d=>d.open=open);
+  }
+};
+let observer;
+function render(){
+  const pages={overview,diary,body:bodyPage,plan};
+  const hash=location.hash.slice(1);
+  const page=Object.hasOwn(pages,hash)?hash:'overview';
+  if($('#dialog').open)$('#dialog').close();
+  $$('.navlinks a').forEach(el=>el.hash==='#'+page?el.setAttribute('aria-current','page'):el.removeAttribute('aria-current'));
+  observer?.disconnect();
+  $('#main').innerHTML=pages[page]();
+  $('#footDate').textContent=`减脂档案 v4.1　·　记录截至 ${asOf}`;
+  if($('#chart')){
+    drawChart();
+    observer=new ResizeObserver(drawChart);observer.observe($('#chart'));
+  }
+  if(page==='diary'){$('#query').oninput=$('#filter').onchange=searchDays;searchDays()}
+  if(page==='plan'){$('#foods').onchange=$('#grams').oninput=calculate;calculate()}
+  window.scrollTo(0,0);
+}
+let opened=[];
+window.addEventListener('beforeprint',()=>{opened=$$('main details:not([open])');opened.forEach(el=>el.open=true);drawChart()});
+window.addEventListener('afterprint',()=>{opened.forEach(el=>el.open=false);drawChart()});
+window.addEventListener('hashchange',render);
+render();
+</script>
+</body>
+</html>
